@@ -92,14 +92,30 @@
       cursor: pointer;
     }
 
-    #checkinBtn:active {
-      background: #967447;
+    #checkinBtn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
     }
 
     #checkinResult {
       margin-top: 15px;
       font-size: 15px;
       color: #666;
+    }
+
+    #recordList {
+      margin-top: 15px;
+      text-align: left;
+      max-height: 150px;
+      overflow-y: auto;
+      padding: 10px;
+      background: #f9f5f0;
+      border-radius: 8px;
+    }
+
+    .record-item {
+      padding: 4px 0;
+      border-bottom: 1px dashed #ddd;
     }
 
     footer {
@@ -121,10 +137,11 @@
 
   <!-- 每日打卡 -->
   <div class="card">
-    <h2>📅 每日学习打卡</h2>
+    <h2>📅 每日学习打卡（数据永久保存）</h2>
     <div class="checkin-box">
       <button id="checkinBtn">今日学习打卡</button>
       <div id="checkinResult"></div>
+      <div id="recordList"></div>
     </div>
   </div>
 
@@ -200,23 +217,65 @@
 </div>
 
 <script>
-  // 打卡功能
+  // ========== 打卡核心逻辑 ==========
   const btn = document.getElementById('checkinBtn');
   const result = document.getElementById('checkinResult');
+  const recordList = document.getElementById('recordList');
 
-  btn.addEventListener('click', function(){
-    const today = new Date().toLocaleDateString();
-    localStorage.setItem('lastCheckin', today);
-    result.textContent = `✅ 今日（${today}）学习打卡成功！坚持就是专业～`;
-  });
+  // 获取今天日期
+  function getToday() {
+    return new Date().toLocaleDateString();
+  }
 
-  // 自动显示上次打卡
-  window.onload = function(){
-    const last = localStorage.getItem('lastCheckin');
-    if(last){
-      document.getElementById('checkinResult').textContent = `⏱ 上次打卡时间：${last}`;
+  // 加载所有记录
+  function loadData() {
+    let records = JSON.parse(localStorage.getItem('jewelryCheckin') || '[]');
+    let last = localStorage.getItem('lastCheckin');
+    let today = getToday();
+
+    // 显示历史记录
+    let html = '';
+    if (records.length > 0) {
+      html += '<strong>✅ 打卡历史记录：</strong><br>';
+      records.slice(-15).reverse().forEach(item => {
+        html += `<div class="record-item">📅 ${item}</div>`;
+      });
+    } else {
+      html = '暂无打卡记录';
+    }
+    recordList.innerHTML = html;
+
+    // 今日已打卡 → 禁用按钮
+    if (last === today) {
+      btn.disabled = true;
+      btn.textContent = '今日已打卡';
+      result.textContent = `✅ 今天已学习打卡！连续打卡：${records.length} 天`;
+    } else {
+      btn.disabled = false;
+      btn.textContent = '今日学习打卡';
+      result.textContent = `⏱ 累计打卡：${records.length} 天`;
     }
   }
+
+  // 打卡
+  btn.addEventListener('click', function () {
+    let today = getToday();
+    let records = JSON.parse(localStorage.getItem('jewelryCheckin') || '[]');
+
+    // 加入记录
+    records.push(today);
+    // 去重
+    records = [...new Set(records)];
+    // 保存
+    localStorage.setItem('jewelryCheckin', JSON.stringify(records));
+    localStorage.setItem('lastCheckin', today);
+
+    // 刷新
+    loadData();
+  });
+
+  // 页面加载时自动读取数据
+  window.onload = loadData;
 </script>
 
 </body>
