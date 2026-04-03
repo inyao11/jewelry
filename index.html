@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>珠宝知识学习平台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    body {
+      background-color: #f7f5f2;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 0;
+      background-color: #fff;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    header h1 {
+      font-size: 26px;
+      color: #b08d5c;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #666;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      color: #b08d5c;
+      margin-bottom: 16px;
+      border-left: 4px solid #b08d5c;
+      padding-left: 10px;
+    }
+
+    .section {
+      margin-bottom: 18px;
+    }
+
+    .section h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    .section p {
+      color: #555;
+      text-align: justify;
+    }
+
+    /* 打卡 */
+    .checkin-box {
+      text-align: center;
+      padding: 20px;
+      background: #fdf6ee;
+      border-radius: 10px;
+    }
+
+    #checkinBtn {
+      padding: 12px 30px;
+      background: #b08d5c;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #checkinBtn:active {
+      background: #967447;
+    }
+
+    #checkinResult {
+      margin-top: 15px;
+      font-size: 15px;
+      color: #666;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #999;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <header>
+    <h1>珠宝知识学习平台</h1>
+    <p>系统学习珠宝特性 | 每日打卡提升专业度</p>
+  </header>
+
+  <!-- 每日打卡 -->
+  <div class="card">
+    <h2>📅 每日学习打卡</h2>
+    <div class="checkin-box">
+      <button id="checkinBtn">今日学习打卡</button>
+      <div id="checkinResult"></div>
+    </div>
+  </div>
+
+  <!-- 第一章：珠宝基础认知 -->
+  <div class="card">
+    <h2>第一章：珠宝基础认知</h2>
+    <div class="section">
+      <h3>1.1 什么是宝石</h3>
+      <p>宝石是颜色艳丽、光泽强、硬度高、化学性质稳定，可用于装饰或收藏的单晶体矿物。如钻石、红宝石、蓝宝石、祖母绿等。</p>
+    </div>
+    <div class="section">
+      <h3>1.2 天然宝石 vs 人造宝石</h3>
+      <p>天然宝石由自然形成；人造宝石（合成宝石）成分与天然一致，但由人工制造；仿制品仅外观相似，成分不同。</p>
+    </div>
+  </div>
+
+  <!-- 第二章：珠宝核心特性 -->
+  <div class="card">
+    <h2>第二章：珠宝核心特性</h2>
+    <div class="section">
+      <h3>2.1 硬度（摩氏硬度）</h3>
+      <p>硬度决定耐磨性：钻石10级最高，红蓝宝石9级，尖晶石8级，翡翠6.5-7，珍珠3.5-4，需避免磕碰。</p>
+    </div>
+    <div class="section">
+      <h3>2.2 折射率与光泽</h3>
+      <p>折射率越高，火彩越强。钻石折射率2.42，光泽为金刚光泽；翡翠为玻璃光泽；珍珠为珍珠光泽。</p>
+    </div>
+    <div class="section">
+      <h3>2.3 颜色成因</h3>
+      <p>自色宝石：颜色由自身成分决定，如橄榄石。他色宝石：由微量元素致色，如红宝石（铬）、蓝宝石（铁/钛）。</p>
+    </div>
+    <div class="section">
+      <h3>2.4 透明度</h3>
+      <p>分为透明、半透明、微透明、不透明。透明度越高，价值通常越高。</p>
+    </div>
+  </div>
+
+  <!-- 第三章：常见珠宝识别 -->
+  <div class="card">
+    <h2>第三章：常见珠宝识别</h2>
+    <div class="section">
+      <h3>钻石</h3>
+      <p>高折射率、强火彩、硬度最高，亲油疏水性，可用油性笔简单辅助判断。</p>
+    </div>
+    <div class="section">
+      <h3>红蓝宝石</h3>
+      <p>同属刚玉，红色为铬致色称红宝石，其余颜色为蓝宝石，常见丝状物包裹体。</p>
+    </div>
+    <div class="section">
+      <h3>翡翠</h3>
+      <p>纤维交织结构，玻璃光泽，讲究种、水、色、地，A货为天然，B/C货经过处理。</p>
+    </div>
+    <div class="section">
+      <h3>珍珠</h3>
+      <p>有机宝石，由贝壳分泌珍珠质形成，看圆度、光泽、表皮、大小、颜色。</p>
+    </div>
+  </div>
+
+  <!-- 第四章：保养知识 -->
+  <div class="card">
+    <h2>第四章：珠宝保养常识</h2>
+    <div class="section">
+      <p>• 硬度低的珠宝单独存放，避免划伤</p>
+      <p>• 避免接触化妆品、汗水、化学品</p>
+      <p>• 珍珠、欧泊忌高温、忌干燥</p>
+      <p>• 运动、洗澡、做家务时取下首饰</p>
+    </div>
+  </div>
+
+  <footer>
+    珠宝学习笔记 &copy; 仅供学习使用
+  </footer>
+</div>
+
+<script>
+  // 打卡功能
+  const btn = document.getElementById('checkinBtn');
+  const result = document.getElementById('checkinResult');
+
+  btn.addEventListener('click', function(){
+    const today = new Date().toLocaleDateString();
+    localStorage.setItem('lastCheckin', today);
+    result.textContent = `✅ 今日（${today}）学习打卡成功！坚持就是专业～`;
+  });
+
+  // 自动显示上次打卡
+  window.onload = function(){
+    const last = localStorage.getItem('lastCheckin');
+    if(last){
+      document.getElementById('checkinResult').textContent = `⏱ 上次打卡时间：${last}`;
+    }
+  }
+</script>
+
+</body>
+</html>
